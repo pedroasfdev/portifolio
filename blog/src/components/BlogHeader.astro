@@ -1,33 +1,38 @@
 ---
 const links = [
-  ['Início', '/blog'], ['Artigos', '/blog/#artigos'], ['Serviços', '/#servicos'], ['Sobre', '/#sobre'],
+  ['Serviços', '/#servicos'], ['Projetos', '/projetos/'], ['Dashboard', '/dashboard/'], ['Curso', '/curso/'], ['Blog', '/blog/'], ['Ofertas', '/promocoes/'],
 ];
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/blog" aria-label="GPY Soluções — Blog">
-      <img src="/blog/logo.svg" alt="" width="42" height="42" />
-      <span>GPY<strong>Soluções</strong><small>Blog</small></span>
+    <a class="brand" href="/" aria-label="Ofício de Dados — início">
+      <img src="/blog/logo.svg" alt="" width="38" height="38" />
+      <span>Ofício <strong>de Dados</strong></span>
     </a>
     <nav aria-label="Navegação principal">
-      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+      {links.map(([label, href]) => <a href={href} aria-current={label === 'Blog' ? 'location' : undefined}>{label}</a>)}
     </nav>
-    <a class="button button-small header-cta" href="https://wa.me/5531992218398?text=Olá%2C%20quero%20falar%20sobre%20um%20projeto" target="_blank" rel="noreferrer">Falar sobre um projeto</a>
+    <a class="button button-small header-cta" href="/#contato">Fale comigo</a>
     <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   </div>
-  <div id="mobile-menu" class="mobile-menu" hidden>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação móvel" hidden>
     {links.map(([label, href]) => <a href={href}>{label}</a>)}
-    <a href="/">Voltar ao site institucional</a>
-    <a class="button" href="https://wa.me/5531992218398?text=Olá%2C%20quero%20falar%20sobre%20um%20projeto">Falar sobre um projeto</a>
-  </div>
+    <a href="/#contato">Fale comigo</a>
+  </nav>
 </header>
 <script is:inline>
   const button = document.querySelector('.menu-button');
   const menu = document.querySelector('#mobile-menu');
-  button?.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    button.setAttribute('aria-label', open ? 'Abrir menu' : 'Fechar menu');
-    if (menu) menu.hidden = open;
+  function setOpen(open) {
+    button?.setAttribute('aria-expanded', String(open));
+    button?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (menu) menu.hidden = !open;
+  }
+  button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  document.querySelector('.site-header')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
   });
 </script>

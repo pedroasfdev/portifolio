@@ -8,7 +8,7 @@ category: "Arquitetura de software"
 tags: ["sistemas", "React", "Node.js"]
 cover: "/blog/og.png"
 coverAlt: "Composição abstrata sobre integração entre sistemas e dados"
-author: "Pedro Henrique"
+author: "Pedro Figueiredo"
 featured: false
 draft: false
 ---

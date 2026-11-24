@@ -1,85 +1,41 @@
-# React + TypeScript + Vite
+# Ofício de Dados
 
-## Blog Astro em `/blog`
+Site institucional em React e Vite, com HTML gerado no build, e blog estático em Astro. O resultado completo fica em `dist/`.
 
-O site institucional continua em React/Vite e o blog fica isolado em `blog/`, com geração estática pelo Astro.
+## Desenvolvimento
 
-- `npm run dev` inicia o site institucional.
-- `npm run dev:blog` inicia o blog em `http://localhost:4321/blog`.
-- `npm run build` compila os dois projetos e reúne tudo em `dist/`.
-
-O build final preserva as rotas do site institucional e publica o blog em `dist/blog/`. Para publicar no Cloudflare, use o mesmo fluxo atual apontando o diretório de assets para `dist`; o `wrangler.jsonc` já está preparado para servir os HTMLs estáticos, a 404 mais próxima e as rotas amigáveis.
-
-Novos artigos devem ser criados em `blog/src/content/blog/` com o schema definido em `blog/src/content.config.ts`. Artigos com `draft: true` ficam fora do build de produção.
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Para editar o blog em separado, execute `npm --prefix blog ci` e `npm run dev:blog`, depois abra `/blog/` no endereço exibido. Para conferir o site e o blog juntos, execute `npm run build` e `npx wrangler dev --local`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Publicar uma oferta
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Edite `src/data/ofertas.json` e adicione um registro ao array. Exemplo de rascunho:
+
+```json
+{
+  "id": "livro-estatistica",
+  "title": "Título do livro",
+  "description": "Em que situação o material ajuda quem estuda dados.",
+  "category": "Livros",
+  "merchant": "Nome da loja",
+  "url": "https://example.com/seu-link-de-afiliado",
+  "price": "R$ 59,90",
+  "published": false
+}
 ```
+
+Use um `id` diferente para cada oferta, substitua a URL de exemplo e mude `published` para `true` antes de publicar. `price` é opcional. Para retirar uma oferta vencida, mude `published` para `false`. Refaça o build e publique a nova versão para atualizar a página `/promocoes/`.
+
+## Blog, dashboard e contato
+
+- Os artigos ficam em `blog/src/content/blog/`. Use `draft: true` para um rascunho.
+- O painel `/dashboard/` carrega `public/dados/precos-anp.json`. `python3 scripts/importar-anp.py` reproduz o recorte de julho a outubro de 2026 a partir da ANP, incluindo os números da prévia da home.
+- O contato e a lista de interesse usam o formulário Formspree já configurado no site. O assunto identifica o tipo de mensagem no recebimento.
+
+## Deploy no Cloudflare existente
+
+O push para `master` aciona o deploy automático. O build instala as dependências do blog pelo lockfile e gera `dist/` com o site, `/blog/`, RSS e sitemaps. O Wrangler usa a configuração do projeto em `wrangler.jsonc`.

@@ -7,7 +7,7 @@ category: "Negócios e tecnologia"
 tags: ["sites", "negócios", "estratégia"]
 cover: "/blog/og.png"
 coverAlt: "Composição abstrata sobre estratégia digital e desenvolvimento de sites"
-author: "Pedro Henrique"
+author: "Pedro Figueiredo"
 featured: false
 draft: false
 ---
@@ -57,4 +57,4 @@ Antes de contratar, verifique:
 
 ## Conclusão
 
-Um bom site deve ser avaliado pelo valor que pode gerar, não apenas pelo custo inicial. A GPY desenvolve sites sob medida, com comunicação clara, responsividade e foco em transformar visitantes em oportunidades comerciais.
+Um bom site deve ser avaliado pelo valor que pode gerar, não apenas pelo custo inicial. O Ofício de Dados desenvolve sites sob medida, com comunicação clara, responsividade e foco em transformar visitantes em oportunidades comerciais.

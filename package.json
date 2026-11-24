@@ -3,10 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "homepage": "https://bigodom.github.io/portifolio",
+  "homepage": "https://gpysolucoes.com.br",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build:site": "tsc -b && vite build && node scripts/prepare-static-routing.mjs",
+    "build:site": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prepare-static-routing.mjs",
+    "prebuild:blog": "npm --prefix blog ci --prefer-offline --no-audit --no-fund",
     "build:blog": "npm --prefix blog run build",
     "build": "npm run build:site && npm run build:blog",
     "dev:blog": "npm --prefix blog run dev",

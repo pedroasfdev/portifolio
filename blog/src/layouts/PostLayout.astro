@@ -14,7 +14,7 @@ const articleLd = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
   image: absoluteUrl(d.cover), datePublished: d.publishedAt.toISOString(), dateModified: (d.updatedAt ?? d.publishedAt).toISOString(),
   mainEntityOfPage: absoluteUrl(path), author: { '@type': 'Person', name: d.author },
-  publisher: { '@type': 'Organization', name: 'GPY Soluções', logo: { '@type': 'ImageObject', url: absoluteUrl('/blog/logo.svg') } },
+  publisher: { '@type': 'Organization', name: 'Ofício de Dados', logo: { '@type': 'ImageObject', url: absoluteUrl('/blog/logo.svg') } },
 };
 const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Início', item: absoluteUrl('/') },
@@ -23,7 +23,7 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
 ]};
 ---
 <BaseLayout>
-  <SEOHead slot="head" title={`${d.title} | GPY Soluções`} description={d.description} canonicalPath={path} image={d.cover} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt ?? d.publishedAt} author={d.author} jsonLd={[articleLd, breadcrumbLd]} />
+  <SEOHead slot="head" title={`${d.title} | Ofício de Dados`} description={d.description} canonicalPath={path} image={d.cover} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt ?? d.publishedAt} author={d.author} jsonLd={[articleLd, breadcrumbLd]} />
   <article>
     <header class="article-hero shell">
       <nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>{d.category}</span></nav>

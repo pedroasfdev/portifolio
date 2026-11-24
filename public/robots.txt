@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gpysolucoes.com.br/sitemap.xml
+Sitemap: https://gpysolucoes.com.br/blog/sitemap.xml

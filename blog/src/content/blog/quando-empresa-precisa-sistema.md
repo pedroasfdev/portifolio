@@ -7,8 +7,8 @@ category: "Automação"
 tags: ["sistemas", "automação", "negócios"]
 cover: "/blog/og.png"
 coverAlt: "Composição abstrata sobre processos, sistemas e automação"
-author: "Pedro Henrique"
-featured: true
+author: "Pedro Figueiredo"
+featured: false
 draft: false
 ---
 
@@ -56,4 +56,4 @@ O primeiro passo não é escolher uma tecnologia. É mapear o processo atual, id
 
 ## Conclusão
 
-Um sistema personalizado é indicado quando o custo da desorganização, do retrabalho e da falta de informação começa a superar o investimento em tecnologia. A GPY ajuda empresas a diagnosticar esses gargalos e transformar processos manuais em operações digitais mais eficientes.
+Um sistema personalizado é indicado quando o custo da desorganização, do retrabalho e da falta de informação começa a superar o investimento em tecnologia. O Ofício de Dados ajuda empresas a diagnosticar esses gargalos e transformar processos manuais em operações digitais mais eficientes.

@@ -13,7 +13,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     cover: z.string().default('/blog/og.png'),
     coverAlt: z.string(),
-    author: z.string().default('Pedro Henrique'),
+    author: z.string().default('Pedro Figueiredo'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),

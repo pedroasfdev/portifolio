@@ -7,7 +7,7 @@ category: "Negócios e tecnologia"
 tags: ["sites", "conversão", "experiência"]
 cover: "/blog/og.png"
 coverAlt: "Composição abstrata sobre experiência digital, clareza e conversão"
-author: "Pedro Henrique"
+author: "Pedro Figueiredo"
 featured: false
 draft: false
 ---
@@ -50,4 +50,4 @@ Não. O visual é importante para transmitir profissionalismo, mas precisa estar
 
 ## Conclusão
 
-Um site que atrai clientes combina clareza, credibilidade, velocidade e intenção comercial. Na GPY, cada projeto é planejado para representar bem a marca e facilitar a geração de novas oportunidades.
+Um site que atrai clientes combina clareza, credibilidade, velocidade e intenção comercial. No Ofício de Dados, cada projeto é planejado para representar bem a marca e facilitar a geração de novas oportunidades.

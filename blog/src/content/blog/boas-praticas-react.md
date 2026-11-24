@@ -7,7 +7,7 @@ category: "React e frontend"
 tags: ["React", "frontend", "arquitetura"]
 cover: "/blog/og.png"
 coverAlt: "Composição abstrata sobre código, tecnologia e construção de software"
-author: "Pedro Henrique"
+author: "Pedro Figueiredo"
 featured: false
 draft: false
 ---
@@ -38,4 +38,4 @@ Desempenho, erros e comportamento dos usuários precisam ser acompanhados depois
 
 ## Conclusão
 
-Boas práticas técnicas se transformam em benefícios comerciais: menos interrupções, evolução mais rápida e melhor experiência para a equipe. A GPY desenvolve sistemas pensando tanto na necessidade atual quanto no crescimento futuro da empresa.
+Boas práticas técnicas se transformam em benefícios comerciais: menos interrupções, evolução mais rápida e melhor experiência para a equipe. O Ofício de Dados desenvolve sistemas pensando tanto na necessidade atual quanto no crescimento futuro da empresa.
