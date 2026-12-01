@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#cbf56f"/>
-  <path d="M17 44V32m15 12V24m15 20V16" stroke="#101b29" stroke-width="6" stroke-linecap="square"/>
-  <path d="M14 23l12 0" stroke="#101b29" stroke-width="2" opacity=".35"/>
+  <rect width="64" height="64" fill="#862e24"/>
+  <path fill="none" stroke="#f6ecd8" stroke-width="1" d="M6 9h52M6 54h52M6 57h52"/>
+  <text x="32" y="44" text-anchor="middle" fill="#f6ecd8" font-family="Georgia,serif" font-size="29" letter-spacing="-1.9">OD</text>
 </svg>

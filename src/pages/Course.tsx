@@ -15,7 +15,7 @@ export default function Course() {
       <div><p className="eyebrow">Programa previsto</p><h2>Do primeiro dado à apresentação</h2><p>Para quem quer começar em análise de dados ou já trabalha com planilhas e quer avançar para SQL, Python e Power BI.</p><a className="text-link" href="/dashboard/">Explorar um exemplo de projeto</a></div>
       <ol className="module-list">{modules.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
     </section>
-    <section id="lista-de-interesse" className="section dark"><div className="shell contact-layout">
+    <section id="lista-de-interesse" className="section contact-section"><div className="shell contact-layout">
       <div><p className="eyebrow">Primeira turma</p><h2>Receba as novidades</h2><p>Deixe seu e-mail para receber informações sobre abertura, datas e valores quando a turma for anunciada.</p></div>
       <InquiryForm course />
     </div></section>

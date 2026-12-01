@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Tag } from 'lucide-react';
 import { PageIntro } from '../components/SiteFrame';
 import offersData from '../data/ofertas.json';
 
@@ -28,12 +27,12 @@ export default function Offers() {
       <p className="affiliate-note">Alguns links são de afiliados. Posso receber uma comissão se você comprar por eles.</p>
       {publishedOffers.length ? <>
         {categories.length > 1 && <label className="offer-filter">Categoria <select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Todas</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>}
-        <div className="project-grid">{visibleOffers.map((offer) => <article className="offer-card" key={offer.id}>
+        <div className="offer-list">{visibleOffers.map((offer) => <article className="offer-entry" key={offer.id}>
           <p className="eyebrow">{offer.category}</p><h2>{offer.title}</h2><p>{offer.description}</p>
           {offer.price && <p className="offer-price">{offer.price}</p>}
-          <a className="button button-dark" href={offer.url} target="_blank" rel="sponsored noopener noreferrer">Ver em {offer.merchant}</a>
+          <a className="button" href={offer.url} target="_blank" rel="sponsored noopener noreferrer">Ver em {offer.merchant}</a>
         </article>)}</div>
-      </> : <div className="empty-offers"><Tag size={30} aria-hidden="true" /><h2>Nenhuma oferta publicada</h2><p>Enquanto isso, explore materiais gratuitos no blog.</p><a className="text-link" href="/blog/">Ler o blog</a></div>}
+      </> : <div className="empty-offers"><h2>Nenhuma oferta publicada</h2><p>Enquanto isso, explore materiais gratuitos no blog.</p><a className="text-link" href="/blog/">Ler o blog</a></div>}
     </section>
   </>;
 }

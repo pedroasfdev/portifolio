@@ -1,60 +1,72 @@
-import { CircleGauge, CodeXml, Database, Layers3 } from 'lucide-react';
+import { useState } from 'react';
 import { InquiryForm } from '../components/InquiryForm';
 import { PriceChart, price } from '../components/PriceChart';
-import { ProjectCards } from '../components/ProjectCards';
 import preview from '../data/anp-preview.json';
-import { githubUrl, services } from '../data/catalog';
+import { githubUrl, projects, services, siteName } from '../data/catalog';
+
+const featuredProjects = projects.filter((project) => project.featured);
+
+function ProjectIndex() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const project = featuredProjects[activeIndex];
+  return <aside id="trabalhos" className="project-index" aria-labelledby="project-index-title">
+    <h2 id="project-index-title" className="eyebrow">Do portfólio</h2>
+    <div className="project-index-choices" role="group" aria-label="Projetos em destaque">
+      {featuredProjects.map(({ id, title }, index) => <button key={id} type="button" aria-pressed={activeIndex === index} onClick={() => setActiveIndex(index)}>{title}</button>)}
+    </div>
+    <div className="project-index-note" aria-live="polite">
+      <p className="mono">{project.kind} · {project.tools}</p>
+      <p>{project.description}</p>
+      <a className="text-link" href={`/projetos/#${project.id}`}>Ver este projeto</a>
+    </div>
+  </aside>;
+}
 
 export default function Home() {
   const current = preview[preview.length - 1];
   return <>
-    <section className="hero dark">
-      <div className="shell hero-layout">
-        <div className="hero-copy">
-          <p className="eyebrow">Consultoria de dados e automação</p>
-          <h1>Decisões mais claras.<br /><em>Menos trabalho manual.</em></h1>
-          <p className="hero-description">Dashboards, automações e sistemas para equipes que precisam entender e melhorar a operação.</p>
-          <div className="hero-actions"><a className="button" href="#contato">Conversar sobre meu projeto</a><a className="button button-outline" href="/projetos/">Ver projetos</a></div>
-        </div>
-        <a href="/dashboard/" className="hero-panel" aria-label="Explorar o dashboard interativo de preços de combustíveis">
-          <div className="hero-panel-top"><span><CircleGauge size={18} /> Preços de combustíveis</span><span className="mono">ANP</span></div>
-          <div className="hero-panel-content">
-            <p className="mono panel-label">Gasolina comum · Minas Gerais</p>
-            <div className="panel-value"><strong>{price(current.average)}</strong><span>por litro<br />outubro de 2026</span></div>
-            <PriceChart points={preview} compact />
-          </div>
-          <div className="hero-panel-footer"><span>Jul–out de 2026</span><strong>Explorar dashboard</strong></div>
-        </a>
+    <div className="shell front-page">
+      <div className="masthead"><span>{siteName}</span><span className="mono">Consultoria de dados<br />e automação</span></div>
+      <div className="front-grid">
+        <section className="front-story" aria-labelledby="home-title">
+          <p className="mono">Dados no trabalho</p>
+          <h1 id="home-title">Toda planilha esconde <em>uma pergunta.</em></h1>
+          <p className="front-deck">Dashboards, automações e sistemas para responder às perguntas que surgem na operação.</p>
+          <div className="front-actions"><a className="text-link" href="/projetos/">Explorar os projetos</a><a className="text-link" href="#contato">Falar sobre meu projeto</a></div>
+        </section>
+        <ProjectIndex />
       </div>
+      <div className="reading-line"><span className="mono">No blog</span><a href="/blog/indicadores-gestao-de-frotas/">Quais indicadores acompanhar na gestão de frotas?</a></div>
+    </div>
+
+    <section id="servicos" className="section shell editorial-columns">
+      <div><p className="eyebrow">Serviços</p><h2>O que dá para resolver com dados?</h2></div>
+      <ul className="service-index">{services.map(({ title, description, examples }) => <li key={title}>
+        <h3>{title}</h3><div><p>{description}</p><p className="mono">{examples}</p></div>
+      </li>)}</ul>
     </section>
 
-    <section id="servicos" className="section shell">
-      <div className="section-heading"><div><p className="eyebrow">Serviços</p><h2>Que problema você quer resolver?</h2></div></div>
-      <div className="service-grid">{services.map(({ title, icon: Icon, description, examples }) => <article className="service-card" key={title}>
-        <Icon size={28} strokeWidth={1.65} aria-hidden="true" /><h3>{title}</h3><p>{description}</p><span>{examples}</span>
-      </article>)}</div>
+    <section className="shell field-report" aria-labelledby="field-report-title">
+      <div className="field-report-copy"><p className="eyebrow">Dados públicos · ANP</p><h2 id="field-report-title">Quanto custa abastecer?</h2><p>Compare o preço da gasolina, do etanol e do diesel entre estados e períodos em um painel interativo.</p><a className="text-link" href="/dashboard/">Explorar o dashboard</a></div>
+      <figure className="field-report-chart">
+        <figcaption className="mono">Gasolina comum · Minas Gerais</figcaption>
+        <p className="field-report-value"><strong>{price(current.average)}</strong> <span>por litro em outubro de 2026</span></p>
+        <PriceChart points={preview} compact />
+      </figure>
     </section>
 
-    <section id="trabalhos" className="section section-tint"><div className="shell">
-      <div className="section-heading"><div><p className="eyebrow">Portfólio</p><h2>Projetos selecionados</h2></div><a className="text-link" href="/projetos/">Ver portfólio e demonstrações</a></div>
-      <ProjectCards />
-    </div></section>
-
-    <section id="sobre" className="section shell about-layout">
-      <div className="about-mark" aria-hidden="true"><img src="/marca.svg" width="108" height="108" alt="" /></div>
-      <div><p className="eyebrow">Quem faz</p><h2>Pedro Figueiredo</h2>
-        <p>Sou o consultor por trás do Ofício de Dados. Desenvolvo painéis, automações e sistemas internos para organizar informações e simplificar o trabalho da equipe.</p>
-        <ul className="about-tools"><li><Database size={18} /> SQL e bancos de dados</li><li><Layers3 size={18} /> Power BI e DAX</li><li><CodeXml size={18} /> Python, TypeScript e React</li></ul>
-        <a className="text-link" href={githubUrl}>Ver meu GitHub</a>
-      </div>
+    <section id="sobre" className="section shell editorial-columns about-layout">
+      <div><p className="eyebrow">Quem faz</p><h2>Pedro Figueiredo</h2><a className="text-link" href={githubUrl}>Ver meu GitHub</a></div>
+      <div><p className="about-note">Sou o consultor por trás do Ofício de Dados. Desenvolvo painéis, automações e sistemas internos para organizar informações e simplificar o trabalho da equipe.</p><p className="mono">SQL · Power BI · Python · TypeScript</p></div>
     </section>
 
-    <section className="section section-tint"><div className="shell feature-pair">
-      <article><p className="eyebrow">Formação</p><h2>Curso de Analista de Dados</h2><p>Um percurso com SQL, visualização e um projeto para o portfólio.</p><a className="text-link" href="/curso/">Conhecer o curso</a></article>
-      <article><p className="eyebrow">Blog</p><h2>Dados no trabalho</h2><p>Como escolher indicadores, automatizar processos e construir análises que alguém vai usar.</p><a className="text-link" href="/blog/">Ler os artigos</a></article>
-    </div></section>
+    <section className="shell reading-index" aria-label="Formação, artigos e ofertas">
+      <article><p className="eyebrow">Formação</p><h3><a href="/curso/">Curso de Analista de Dados</a></h3><p>SQL, visualização e um projeto para o portfólio.</p></article>
+      <article><p className="eyebrow">Blog</p><h3><a href="/blog/">Dados no trabalho</a></h3><p>Indicadores, automação e análise aplicada.</p></article>
+      <article><p className="eyebrow">Ofertas</p><h3><a href="/promocoes/">Ferramentas e recursos</a></h3><p>Produtos e materiais para estudar e trabalhar com dados.</p></article>
+    </section>
 
-    <section id="contato" className="section dark"><div className="shell contact-layout">
+    <section id="contato" className="section contact-section"><div className="shell contact-layout">
       <div><p className="eyebrow">Contato</p><h2>Vamos falar do seu projeto?</h2><p>Conte como sua equipe trabalha hoje e o que você gostaria de melhorar.</p></div>
       <InquiryForm />
     </div></section>
