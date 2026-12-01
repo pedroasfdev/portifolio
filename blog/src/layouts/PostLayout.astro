@@ -26,13 +26,13 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
   <SEOHead slot="head" title={`${d.title} | Ofício de Dados`} description={d.description} canonicalPath={path} image={d.cover} type="article" publishedAt={d.publishedAt} updatedAt={d.updatedAt ?? d.publishedAt} author={d.author} jsonLd={[articleLd, breadcrumbLd]} />
   <article>
     <header class="article-hero shell">
-      <nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>{d.category}</span></nav>
+      <nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>{d.category}</span></nav>
       <CategoryBadge category={d.category} />
       <h1>{d.title}</h1>
       <p class="article-deck">{d.description}</p>
       <div class="article-meta"><AuthorBadge author={d.author} /><span>{formatDate(d.publishedAt)}<small>Atualizado em {formatDate(d.updatedAt ?? d.publishedAt)} · {minutes} min de leitura</small></span><ShareButtons title={d.title} url={absoluteUrl(path)} /></div>
     </header>
-    <div class="article-cover shell"><img src={d.cover} alt={d.coverAlt} width="1280" height="720" /></div>
+    <div class="article-cover shell"><img src={d.cover} alt={d.coverAlt} width="1200" height="630" /></div>
     <div class="article-layout shell">
       <TableOfContents headings={headings} />
       <div class="prose"><slot /></div>
@@ -40,8 +40,8 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
   </article>
   <div class="shell"><ServiceCTA /></div>
   <nav class="post-navigation shell" aria-label="Artigos anterior e próximo">
-    {previous ? <a href={`/blog/${previous.id}/`}><span>← Artigo anterior</span><strong>{previous.data.title}</strong></a> : <span></span>}
-    {next && <a class="next" href={`/blog/${next.id}/`}><span>Próximo artigo →</span><strong>{next.data.title}</strong></a>}
+    {previous ? <a href={`/blog/${previous.id}/`}><span>Artigo anterior</span><strong>{previous.data.title}</strong></a> : <span></span>}
+    {next && <a class="next" href={`/blog/${next.id}/`}><span>Próximo artigo</span><strong>{next.data.title}</strong></a>}
   </nav>
   <RelatedPosts posts={related} />
   <script is:inline>

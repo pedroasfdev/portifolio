@@ -83,7 +83,7 @@ export default function Dashboard() {
     <section className="section shell demo-layout" aria-label="Dashboard de preços">
       {!summary && <div className="dashboard-loading" role={failed ? 'alert' : 'status'}>
         <p>{failed ? 'A base de dados não carregou.' : 'Carregando dados da ANP…'}</p>
-        {failed && <button className="button button-dark" type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Tentar novamente</button>}
+        {failed && <button className="button" type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Tentar novamente</button>}
       </div>}
       {summary && <>
         <div className="dashboard-filters">
@@ -111,6 +111,6 @@ export default function Dashboard() {
       </>}
       <div className="source-note"><p><strong>Como ler os números.</strong> A média usa todos os preços coletados no recorte, com o mesmo peso por observação, e reflete os postos pesquisados. O ranking inclui até seis localidades.</p><a className="text-link" href={source}>Fonte oficial da ANP</a></div>
     </section>
-    <section className="section section-tint"><div className="shell split-end"><div><h2>Quer acompanhar os indicadores da sua operação?</h2><p>Conte quais números sua equipe precisa enxergar com mais facilidade.</p></div><a className="button button-dark" href="/#contato">Conversar sobre meu projeto</a></div></section>
+    <section className="section section-tint"><div className="shell split-end"><div><h2>Quer acompanhar os indicadores da sua operação?</h2><p>Conte quais números sua equipe precisa enxergar com mais facilidade.</p></div><a className="button" href="/#contato">Conversar sobre meu projeto</a></div></section>
   </>;
 }

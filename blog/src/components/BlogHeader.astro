@@ -1,27 +1,22 @@
 ---
-const links = [
-  ['Serviços', '/#servicos'], ['Projetos', '/projetos/'], ['Dashboard', '/dashboard/'], ['Curso', '/curso/'], ['Blog', '/blog/'], ['Ofertas', '/promocoes/'],
-];
+import links from '../../../shared/navigation.json';
 ---
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Ofício de Dados — início">
-      <img src="/blog/logo.svg" alt="" width="38" height="38" />
-      <span>Ofício <strong>de Dados</strong></span>
-    </a>
-    <nav aria-label="Navegação principal">
+<header class="site-bar">
+  <div class="shell nav-inner">
+    <a class="brand" href="/"><img src="/blog/logo.svg" alt="" width="25" height="25" />Ofício de Dados</a>
+    <nav class="desktop-nav" aria-label="Navegação principal">
       {links.map(([label, href]) => <a href={href} aria-current={label === 'Blog' ? 'location' : undefined}>{label}</a>)}
     </nav>
-    <a class="button button-small header-cta" href="/#contato">Fale comigo</a>
-    <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    <a class="nav-contact" href="/#contato">Contato</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-lines" aria-hidden="true"></span></button>
   </div>
-  <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação móvel" hidden>
-    {links.map(([label, href]) => <a href={href}>{label}</a>)}
-    <a href="/#contato">Fale comigo</a>
+  <nav id="mobile-menu" class="shell mobile-nav" aria-label="Navegação móvel" hidden>
+    {links.map(([label, href]) => <a href={href} aria-current={label === 'Blog' ? 'location' : undefined}>{label}</a>)}
+    <a href="/#contato">Contato</a>
   </nav>
 </header>
 <script is:inline>
-  const button = document.querySelector('.menu-button');
+  const button = document.querySelector('.menu-toggle');
   const menu = document.querySelector('#mobile-menu');
   function setOpen(open) {
     button?.setAttribute('aria-expanded', String(open));
@@ -29,7 +24,7 @@ const links = [
     if (menu) menu.hidden = !open;
   }
   button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-  document.querySelector('.site-header')?.addEventListener('keydown', (event) => {
+  document.querySelector('.site-bar')?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
       setOpen(false);
       button.focus();
