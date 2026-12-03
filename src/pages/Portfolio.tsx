@@ -14,6 +14,6 @@ export default function Portfolio() {
         <p>{scenario.description}</p>
       </article>)}</div>
     </div></section>
-    <section className="section shell split-end"><div><p className="eyebrow">Dados públicos</p><h2>Experimente um painel no navegador</h2><p>Compare preços de combustíveis por estado, mês e município usando dados da ANP.</p></div><a className="button" href="/dashboard/">Abrir dashboard</a></section>
+    <section className="section"><div className="shell split-end"><div><p className="eyebrow">Dados públicos</p><h2>Experimente um painel no navegador</h2><p>Compare preços de combustíveis por estado, mês e município usando dados da ANP.</p></div><a className="button" href="/dashboard/">Abrir dashboard</a></div></section>
   </>;
 }
