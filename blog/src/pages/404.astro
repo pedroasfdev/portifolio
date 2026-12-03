@@ -1,4 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'; import SEOHead from '../components/SEOHead.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SEOHead from '../components/SEOHead.astro';
 ---
-<BaseLayout><SEOHead slot="head" title="Página não encontrada | Ofício de Dados" description="A página que você procurou não existe." canonicalPath="/blog/404/" /><section class="not-found shell"><span>404</span><h1>Essa página saiu do roteiro.</h1><p>O endereço pode ter mudado ou nunca ter existido. Os melhores caminhos continuam disponíveis.</p><div><a class="button" href="/blog">Explorar artigos</a><a class="button button-secondary" href="/">Ir para o site do Ofício de Dados</a></div></section></BaseLayout>
+<BaseLayout><SEOHead slot="head" title="Página não encontrada | Ofício de Dados" description="A página que você procurou não existe." canonicalPath="/blog/404/" noindex /><section class="not-found shell"><span>404</span><h1>Essa página saiu do roteiro.</h1><p>O endereço pode ter mudado ou nunca ter existido. Os melhores caminhos continuam disponíveis.</p><div><a class="button" href="/blog/">Explorar artigos</a><a class="button button-secondary" href="/">Ir para o site do Ofício de Dados</a></div></section></BaseLayout>

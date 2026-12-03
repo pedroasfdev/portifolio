@@ -12,8 +12,6 @@ featured: false
 draft: false
 ---
 
-# Quanto custa um site profissional?
-
 O preço de um site varia porque empresas diferentes possuem objetivos, públicos e necessidades diferentes. Um site institucional simples não exige a mesma estrutura de um catálogo, uma landing page de campanha ou uma plataforma integrada a outros sistemas.
 
 Mais importante que perguntar apenas “quanto custa?” é entender **o que o site precisa entregar para o negócio**.

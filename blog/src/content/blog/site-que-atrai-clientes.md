@@ -12,8 +12,6 @@ featured: false
 draft: false
 ---
 
-# 7 elementos de um site que realmente atrai clientes
-
 Ter um site não significa automaticamente receber novos contatos. Para gerar oportunidades, a página precisa unir mensagem clara, confiança, boa experiência e caminhos simples para a ação.
 
 ## 1. Uma proposta clara na primeira tela

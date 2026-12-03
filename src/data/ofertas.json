@@ -1,1 +1,71 @@
-[]
+[
+  {
+    "id": "livro-storytelling-com-dados",
+    "title": "Storytelling com Dados",
+    "description": "Guia prático de Cole Nussbaumer Knaflic para escolher o gráfico certo, eliminar ruído visual e apresentar análises que geram decisão.",
+    "category": "Livros",
+    "merchant": "Amazon",
+    "url": "https://example.com/oferta-exemplo/storytelling-com-dados",
+    "price": "R$ 74,90",
+    "published": true
+  },
+  {
+    "id": "livro-sql-pratico",
+    "title": "SQL Prático para Análise de Dados",
+    "description": "Referência direta sobre consultas, agregações, janelas (window functions) e limpeza de tabelas no dia a dia de BI.",
+    "category": "Livros",
+    "merchant": "Amazon",
+    "url": "https://example.com/oferta-exemplo/sql-pratico",
+    "price": "R$ 89,00",
+    "published": true
+  },
+  {
+    "id": "monitor-ultrawide-29",
+    "title": "Monitor Ultrawide 29\" IPS",
+    "description": "Espaço confortável para deixar o Power BI, a consulta SQL e a planilha de conferência abertos lado a lado sem perder foco.",
+    "category": "Setup e periféricos",
+    "merchant": "Mercado Livre",
+    "url": "https://example.com/oferta-exemplo/monitor-ultrawide-29",
+    "price": "R$ 1.149,00",
+    "published": true
+  },
+  {
+    "id": "mouse-ergonomico-vertical",
+    "title": "Mouse Ergonômico Sem Fio",
+    "description": "Boa opção para quem passa horas montando painéis, ajustando filtros e revisando planilhas extensas.",
+    "category": "Setup e periféricos",
+    "merchant": "Amazon",
+    "url": "https://example.com/oferta-exemplo/mouse-ergonomico",
+    "price": "R$ 159,90",
+    "published": true
+  },
+  {
+    "id": "teclado-mecanico-abnt2",
+    "title": "Teclado Compacto ABNT2",
+    "description": "Digitação confortável para escrever consultas SQL, scripts Python e documentação técnica sem ocupar a mesa inteira.",
+    "category": "Setup e periféricos",
+    "merchant": "KaBuM!",
+    "url": "https://example.com/oferta-exemplo/teclado-abnt2",
+    "price": "R$ 239,00",
+    "published": true
+  },
+  {
+    "id": "kit-templates-sql-bi",
+    "title": "Planilha de Modelagem e Checklist de KPIs",
+    "description": "Material de apoio para mapear fontes, granularidade e regras de negócio antes de construir um dashboard.",
+    "category": "Ferramentas",
+    "merchant": "Hotmart",
+    "url": "https://example.com/oferta-exemplo/checklist-kpis",
+    "published": true
+  },
+  {
+    "id": "rascunho-exemplo-oculto",
+    "title": "Oferta em rascunho (não exibida no site)",
+    "description": "Exemplo de item mantido com published: false para validar que rascunhos ficam ocultos na página pública.",
+    "category": "Livros",
+    "merchant": "Amazon",
+    "url": "https://example.com/oferta-exemplo/rascunho",
+    "price": "R$ 49,90",
+    "published": false
+  }
+]

@@ -12,8 +12,6 @@ featured: false
 draft: false
 ---
 
-# 8 sinais de que sua empresa precisa de um sistema próprio
-
 Planilhas e ferramentas genéricas são úteis no início de uma operação. Porém, conforme a empresa cresce, controles dispersos passam a consumir tempo, gerar erros e dificultar decisões.
 
 Veja os sinais mais comuns de que um sistema personalizado pode fazer sentido.

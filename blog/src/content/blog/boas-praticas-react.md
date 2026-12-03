@@ -12,8 +12,6 @@ featured: false
 draft: false
 ---
 
-# Boas práticas em React para sistemas profissionais
-
 Um sistema empresarial não precisa apenas funcionar hoje. Ele precisa continuar rápido, seguro e fácil de evoluir quando novos usuários, processos e integrações forem adicionados.
 
 ## Componentes com responsabilidades claras

@@ -1,5 +1,6 @@
 ---
 type Heading = { depth: number; slug: string; text: string };
 const { headings = [] } = Astro.props as { headings: Heading[] };
+const items = headings.filter((h) => h.depth === 2);
 ---
-{headings.length > 2 && <aside class="toc"><strong>Neste artigo</strong><ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>}
+{items.length > 2 && <aside class="toc"><strong>Neste artigo</strong><ol>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>}

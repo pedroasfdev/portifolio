@@ -23,6 +23,26 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;
 async function writePage(pathname, filename) {
   const { found, title, description } = getPage(pathname);
   const canonical = `${siteUrl}${pathname}`;
+  const jsonLd = pathname === '/' ? JSON.stringify([
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteName,
+      url: `${siteUrl}/`,
+      description,
+      inLanguage: 'pt-BR',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: siteName,
+      url: `${siteUrl}/`,
+      description,
+      image: `${siteUrl}/preview.png`,
+      founder: { '@type': 'Person', name: 'Pedro Figueiredo', sameAs: ['https://github.com/pedroasfdev'] },
+      areaServed: 'BR',
+    },
+  ]) : null;
   const metadata = [
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
@@ -30,9 +50,15 @@ async function writePage(pathname, filename) {
     `<meta property="og:title" content="${escape(title)}" />`,
     `<meta property="og:description" content="${escape(description)}" />`,
     `<meta property="og:site_name" content="${escape(siteName)}" />`,
+    '<meta property="og:locale" content="pt_BR" />',
     '<meta property="og:type" content="website" />',
     `<meta property="og:image" content="${siteUrl}/preview.png" />`,
     ...(found ? [`<meta property="og:url" content="${canonical}" />`] : []),
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${escape(title)}" />`,
+    `<meta name="twitter:description" content="${escape(description)}" />`,
+    `<meta name="twitter:image" content="${siteUrl}/preview.png" />`,
+    ...(jsonLd ? [`<script type="application/ld+json">${jsonLd}</script>`] : []),
   ];
   const html = template.replace('<title>Ofício de Dados</title>', () => metadata.join('\n    '))
     .replace('<div id="root"></div>', () => `<div id="root">${render(pathname)}</div>`);

@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
-import App, { getPage, pagePaths } from './App';
+import App from './App';
 import { siteName, siteUrl } from './data/catalog';
+import { getPage, pagePaths } from './lib/pages';
 
 export { getPage, pagePaths, siteName, siteUrl };
 

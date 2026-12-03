@@ -34,7 +34,7 @@ Use um `id` diferente para cada oferta, substitua a URL de exemplo e mude `publi
 
 - Os artigos ficam em `blog/src/content/blog/`. Use `draft: true` para um rascunho.
 - O painel `/dashboard/` carrega `public/dados/precos-anp.json`. `python3 scripts/importar-anp.py` reproduz o recorte de julho a outubro de 2026 a partir da ANP, incluindo os números da prévia da home.
-- O contato e a lista de interesse usam o formulário Formspree já configurado no site. O assunto identifica o tipo de mensagem no recebimento.
+- O contato e a lista de interesse montam a mensagem com os dados preenchidos e abrem a conversa diretamente no WhatsApp (com alternativa de e-mail).
 
 ## Deploy no Cloudflare existente
 

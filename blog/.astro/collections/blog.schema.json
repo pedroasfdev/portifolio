@@ -34,7 +34,7 @@
       "type": "string"
     },
     "author": {
-      "default": "Pedro Henrique",
+      "default": "Pedro Figueiredo",
       "type": "string"
     },
     "featured": {

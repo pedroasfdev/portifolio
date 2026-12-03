@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import links from '../../shared/navigation.json';
 import { githubUrl, siteEmail, siteName } from '../data/catalog';
+import { WhatsAppFloating } from './WhatsAppFloating';
 
 function Brand() {
   return <a className="brand" href="/"><img src="/marca.svg" alt="" width="25" height="25" />{siteName}</a>;
@@ -38,9 +39,10 @@ export function SiteFrame({ pathname, children }: { pathname: string; children: 
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div><Brand /><p>Consultoria de dados por Pedro Figueiredo.</p></div>
-        <div className="footer-links"><a href="/#sobre">Sobre mim</a><a href={githubUrl}>GitHub</a><a href={`mailto:${siteEmail}`}>E-mail</a></div>
+        <div className="footer-links"><a href="/#sobre">Sobre mim</a><a href="/projetos/">Projetos</a><a href="/dashboard/">Dashboard</a><a href="/blog/">Blog</a><a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a><a href={`mailto:${siteEmail}`}>E-mail</a></div>
       </div>
     </footer>
+    <WhatsAppFloating />
   </>;
 }
 

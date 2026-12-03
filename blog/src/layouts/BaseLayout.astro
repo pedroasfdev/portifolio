@@ -1,6 +1,7 @@
 ---
 import BlogHeader from '../components/BlogHeader.astro';
 import BlogFooter from '../components/BlogFooter.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
 import '../styles/global.css';
 const { lang = 'pt-BR' } = Astro.props;
 ---
@@ -8,9 +9,12 @@ const { lang = 'pt-BR' } = Astro.props;
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6ecd8" />
     <link rel="icon" href="/blog/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" />
     <link rel="alternate" type="application/rss+xml" title="Blog Ofício de Dados" href="/blog/rss.xml" />
     <slot name="head" />
   </head>
@@ -19,5 +23,6 @@ const { lang = 'pt-BR' } = Astro.props;
     <BlogHeader />
     <main id="conteudo"><slot /></main>
     <BlogFooter />
+    <WhatsAppFloating />
   </body>
 </html>

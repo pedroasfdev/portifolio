@@ -4,3 +4,5 @@
 /sites/ /#servicos 301
 /ofertas /promocoes/ 301
 /ofertas/ /promocoes/ 301
+/blog/teste /blog/sistema-personalizado-ou-planilhas/ 301
+/blog/teste/ /blog/sistema-personalizado-ou-planilhas/ 301

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChartNoAxesCombined, FileSpreadsheet, Workflow } from 'lucide-react';
 import { InquiryForm } from '../components/InquiryForm';
-import { PriceChart, price } from '../components/PriceChart';
+import { PriceChart } from '../components/PriceChart';
+import { fullMonthLabel, price } from '../lib/format';
 import preview from '../data/anp-preview.json';
 import { githubUrl, projects, services } from '../data/catalog';
 
@@ -74,7 +75,7 @@ export default function Home() {
       <div className="data-demo-copy"><p className="eyebrow">Dados públicos · ANP</p><h2 id="data-demo-title">Quanto custa abastecer?</h2><p>Compare preços de gasolina, etanol e diesel por estado e período no painel interativo.</p><a className="button" href="/dashboard/">Explorar o dashboard</a></div>
       <figure className="data-demo-chart">
         <figcaption className="mono">Gasolina comum · Minas Gerais</figcaption>
-        <p className="data-demo-value"><strong>{price(current.average)}</strong><span>por litro em outubro de 2026</span></p>
+        <p className="data-demo-value"><strong>{price(current.average)}</strong><span>por litro em {fullMonthLabel(current.month)}</span></p>
         <PriceChart points={preview} compact />
       </figure>
     </section>
