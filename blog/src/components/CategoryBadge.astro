@@ -1,4 +1,12 @@
 ---
-const { category } = Astro.props;
+interface Props {
+  category: string;
+  href?: string;
+}
+const { category, href } = Astro.props;
 ---
-<span class="category-badge">{category}</span>
+{href ? (
+  <a class="category-badge category-link" href={href}>{category}</a>
+) : (
+  <span class="category-badge">{category}</span>
+)}

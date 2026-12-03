@@ -1,11 +1,53 @@
 ---
 import CategoryBadge from './CategoryBadge.astro';
 import ReadingTime from './ReadingTime.astro';
-import { formatDate, readingTime } from '../lib/posts';
-const { post } = Astro.props;
+import { categoryPath, formatShortDate, readingTime, slugify, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  filterable?: boolean;
+}
+const { post, filterable = false } = Astro.props;
+const href = `/blog/${post.id}/`;
+const minutes = readingTime(post.body);
+const categorySlug = slugify(post.data.category);
 ---
-<article class="post-entry">
-  <CategoryBadge category={post.data.category} />
-  <div><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p></div>
-  <div class="post-meta"><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time><ReadingTime minutes={readingTime(post.body)} /></div>
+<article
+  class="post-card"
+  data-post-card={filterable ? 'true' : undefined}
+  data-category={filterable ? categorySlug : undefined}
+  data-title={filterable ? post.data.title.toLowerCase() : undefined}
+  data-description={filterable ? post.data.description.toLowerCase() : undefined}
+  data-tags={filterable ? post.data.tags.join(' ').toLowerCase() : undefined}
+>
+  <a class="post-card-media" href={href} tabindex="-1" aria-hidden="true">
+    <img
+      src={post.data.cover}
+      alt={post.data.coverAlt}
+      width="1200"
+      height="630"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <div class="post-card-body">
+    <div class="post-card-meta">
+      <CategoryBadge category={post.data.category} href={categoryPath(post.data.category)} />
+      <span class="mono post-card-time"><ReadingTime minutes={minutes} /></span>
+    </div>
+    <h3><a href={href}>{post.data.title}</a></h3>
+    <p>{post.data.description}</p>
+    {post.data.tags.length > 0 && (
+      <div class="tag-row">
+        {post.data.tags.slice(0, 3).map((tag) => <span class="tag-chip mono">#{tag}</span>)}
+      </div>
+    )}
+    <div class="post-card-foot">
+      <time class="mono" datetime={post.data.publishedAt.toISOString()}>{formatShortDate(post.data.publishedAt)}</time>
+      <a class="read-more-link" href={href}>
+        <span>Ler artigo</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
 </article>

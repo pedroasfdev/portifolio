@@ -1,25 +1,70 @@
 ---
-import { absoluteUrl } from '../lib/posts';
-const { title, description, canonicalPath, image = '/blog/og.png', type = 'website', publishedAt, updatedAt, author, jsonLd, noindex = false } = Astro.props;
+import { absoluteUrl, SITE_NAME } from '../lib/posts';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  publishedAt?: Date;
+  updatedAt?: Date;
+  author?: string;
+  section?: string;
+  tags?: string[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  image = '/blog/og.png',
+  imageAlt = 'Blog do Ofício de Dados',
+  type = 'website',
+  publishedAt,
+  updatedAt,
+  author,
+  section,
+  tags = [],
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
 const canonical = absoluteUrl(canonicalPath);
 const socialImage = absoluteUrl(image);
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{author && <meta name="author" content={author} />}
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={canonical} />
+  </>
+)}
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content="Ofício de Dados" />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={socialImage} />
-<meta property="og:image:alt" content="Blog do Ofício de Dados" />
-{publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
-{updatedAt && <meta property="article:modified_time" content={updatedAt.toISOString()} />}
-{author && <meta property="article:author" content={author} />}
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+{type === 'article' && publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
+{type === 'article' && updatedAt && <meta property="article:modified_time" content={updatedAt.toISOString()} />}
+{type === 'article' && author && <meta property="article:author" content={author} />}
+{type === 'article' && section && <meta property="article:section" content={section} />}
+{type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

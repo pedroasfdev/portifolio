@@ -1,6 +1,48 @@
 ---
+interface Props {
+  title: string;
+  url: string;
+}
 const { title, url } = Astro.props;
-const encodedUrl = encodeURIComponent(url); const encodedTitle = encodeURIComponent(title);
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
 ---
-<div class="share-buttons" aria-label="Compartilhar artigo"><span>Compartilhar</span><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Compartilhar no LinkedIn">in</a><a href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noreferrer" aria-label="Compartilhar no WhatsApp">wa</a><button type="button" data-copy-url={url} aria-label="Copiar link">⌁</button></div>
-<script is:inline>document.querySelectorAll('[data-copy-url]').forEach((button) => button.addEventListener('click', async () => { await navigator.clipboard.writeText(button.dataset.copyUrl); button.textContent = '✓'; setTimeout(() => button.textContent = '⌁', 1500); }));</script>
+<div class="share-buttons" aria-label="Compartilhar artigo">
+  <span class="mono">Compartilhar</span>
+  <a
+    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Compartilhar no LinkedIn"
+    title="Compartilhar no LinkedIn"
+  >in</a>
+  <a
+    href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Compartilhar no WhatsApp"
+    title="Compartilhar no WhatsApp"
+  >wa</a>
+  <a
+    href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Compartilhar no X"
+    title="Compartilhar no X"
+  >x</a>
+  <button type="button" data-copy-url={url} aria-label="Copiar link do artigo" title="Copiar link">
+    Copiar link
+  </button>
+</div>
+<script is:inline>
+  document.querySelectorAll('[data-copy-url]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const targetUrl = button.getAttribute('data-copy-url');
+      if (!targetUrl) return;
+      await navigator.clipboard.writeText(targetUrl);
+      const original = button.textContent;
+      button.textContent = 'Link copiado!';
+      setTimeout(() => { button.textContent = original; }, 1600);
+    });
+  });
+</script>

@@ -1,13 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Check, Mail, MessageCircle } from 'lucide-react';
 import { siteEmail, whatsapp } from '../data/catalog';
 
-export function InquiryForm({ course = false }: { course?: boolean }) {
+export type InquiryPrefill = { text: string; id: number } | null;
+
+export function InquiryForm({ course = false, prefill = null }: { course?: boolean; prefill?: InquiryPrefill }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sentUrl, setSentUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!prefill) return;
+    setMessage(prefill.text);
+    setSentUrl(null);
+  }, [prefill]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -1,6 +1,17 @@
 ---
 type Heading = { depth: number; slug: string; text: string };
 const { headings = [] } = Astro.props as { headings: Heading[] };
-const items = headings.filter((h) => h.depth === 2);
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-{items.length > 2 && <aside class="toc"><strong>Neste artigo</strong><ol>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>}
+{items.length >= 2 && (
+  <aside class="toc" aria-label="Índice do artigo">
+    <strong class="mono">Neste artigo</strong>
+    <ol>
+      {items.map((h) => (
+        <li class:list={[{ 'toc-sub': h.depth === 3 }]}>
+          <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  </aside>
+)}

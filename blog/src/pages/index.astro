@@ -4,29 +4,245 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SEOHead from '../components/SEOHead.astro';
 import FeaturedPost from '../components/FeaturedPost.astro';
 import PostCard from '../components/PostCard.astro';
+import CategoryBadge from '../components/CategoryBadge.astro';
+import ReadingTime from '../components/ReadingTime.astro';
 import ServiceCTA from '../components/ServiceCTA.astro';
-import { publishedPosts, absoluteUrl } from '../lib/posts';
+import {
+  absoluteUrl,
+  AUTHOR_PROFILE,
+  categoryPath,
+  formatShortDate,
+  getCategories,
+  PUBLISHER_LOGO,
+  publishedPosts,
+  readingTime,
+  SITE_NAME,
+} from '../lib/posts';
 
 const posts = publishedPosts(await getCollection('blog'));
-const archiveCategories = new Set(['Negócios e tecnologia', 'React e frontend']);
-const current = posts.filter((post) => !archiveCategories.has(post.data.category));
-const archive = posts.filter((post) => archiveCategories.has(post.data.category));
-const featured = current.find((post) => post.data.featured) ?? current[0];
-const others = current.filter((post) => post.id !== featured?.id);
-const description = 'Artigos sobre análise de dados, dashboards, automação e sistemas para operações.';
-const blogLd = { '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog Ofício de Dados', url: absoluteUrl('/blog/'), description, publisher: { '@type': 'Organization', name: 'Ofício de Dados' } };
+const categories = getCategories(posts);
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const secondary = posts.filter((post) => post.id !== featured?.id).slice(0, 2);
+
+const description = 'Artigos práticos sobre análise de dados, Power BI, SQL, Python, automação de planilhas e sistemas internos para empresas.';
+
+const blogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `Blog ${SITE_NAME}`,
+  url: absoluteUrl('/blog/'),
+  description,
+  inLanguage: 'pt-BR',
+  author: AUTHOR_PROFILE,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: absoluteUrl('/'),
+    logo: {
+      '@type': 'ImageObject',
+      url: PUBLISHER_LOGO,
+      width: 1200,
+      height: 630,
+    },
+  },
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    url: absoluteUrl(`/blog/${post.id}/`),
+    datePublished: post.data.publishedAt.toISOString(),
+    dateModified: (post.data.updatedAt ?? post.data.publishedAt).toISOString(),
+    author: { '@type': 'Person', name: post.data.author },
+  })),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: absoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog/') },
+  ],
+};
 ---
 <BaseLayout>
-  <SEOHead slot="head" title="Blog | Ofício de Dados" description={description} canonicalPath="/blog/" jsonLd={blogLd} />
-  <section class="blog-intro shell">
-    <div><span class="eyebrow">Blog</span><h1>Dados no trabalho</h1></div>
-    <div><p>Como definir bons indicadores, automatizar relatórios e usar dados para entender melhor a operação.</p><a class="text-link" href="/dashboard/">Explorar o painel de combustíveis</a></div>
+  <SEOHead
+    slot="head"
+    title={`Blog | ${SITE_NAME} — Dados, BI, Automação e Sistemas`}
+    description={description}
+    canonicalPath="/blog/"
+    author="Pedro Figueiredo"
+    jsonLd={[blogLd, breadcrumbLd]}
+  />
+
+  <section class="blog-masthead shell">
+    <div class="blog-masthead-main">
+      <span class="eyebrow">Publicação editorial · {SITE_NAME}</span>
+      <h1>Dados no trabalho</h1>
+    </div>
+    <div class="blog-masthead-aside">
+      <p>Guias práticos sobre indicadores, SQL, Python, automação de rotinas e construção de sistemas para decisões mais rápidas.</p>
+      <div class="masthead-stats mono">
+        <span>{posts.length} artigos publicados</span>
+        <span aria-hidden="true">·</span>
+        <span>{categories.length} temas</span>
+        <span aria-hidden="true">·</span>
+        <a href="/blog/rss.xml">Assinar RSS</a>
+        <span aria-hidden="true">·</span>
+        <a href="/dashboard/">Painel ANP ao vivo →</a>
+      </div>
+    </div>
   </section>
-  {featured && <section class="shell"><FeaturedPost post={featured} /></section>}
+
+  {featured && (
+    <section class="shell blog-bento" aria-label="Destaques editoriais">
+      <FeaturedPost post={featured} />
+      {secondary.length > 0 && (
+        <div class="bento-side">
+          {secondary.map((post) => {
+            const href = `/blog/${post.id}/`;
+            return (
+              <article class="bento-mini">
+                <a class="bento-mini-thumb" href={href} tabindex="-1" aria-hidden="true">
+                  <img src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630" decoding="async" />
+                </a>
+                <div class="bento-mini-body">
+                  <div class="bento-mini-meta">
+                    <CategoryBadge category={post.data.category} href={categoryPath(post.data.category)} />
+                    <span class="mono"><ReadingTime minutes={readingTime(post.body)} /></span>
+                  </div>
+                  <h3><a href={href}>{post.data.title}</a></h3>
+                  <p>{post.data.description}</p>
+                  <div class="bento-mini-foot">
+                    <time class="mono" datetime={post.data.publishedAt.toISOString()}>{formatShortDate(post.data.publishedAt)}</time>
+                    <a class="read-more-link" href={href}>Ler <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  )}
+
   <section id="artigos" class="articles-section shell">
-    <div class="section-heading"><h2>Artigos</h2></div>
-    <div class="post-index">{others.map((post) => <PostCard post={post} />)}</div>
+    <div class="discovery-bar" aria-label="Busca e filtro de artigos">
+      <div class="discovery-top">
+        <div>
+          <span class="eyebrow">Acervo completo</span>
+          <h2>Todos os artigos</h2>
+        </div>
+        <div class="search-box">
+          <label class="sr-only" for="blog-search">Buscar artigos</label>
+          <input
+            id="blog-search"
+            type="search"
+            placeholder="Buscar por assunto, SQL, Power BI, frotas..."
+            autocomplete="off"
+          />
+          <kbd class="mono" aria-hidden="true">/</kbd>
+        </div>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filtrar artigos por categoria">
+        <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">
+          Todos <span class="mono">({posts.length})</span>
+        </button>
+        {categories.map((cat) => (
+          <button type="button" class="filter-pill" data-filter={cat.slug} aria-pressed="false">
+            {cat.name} <span class="mono">({cat.count})</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="post-grid" id="post-grid">
+      {posts.map((post) => <PostCard post={post} filterable />)}
+    </div>
+
+    <div id="empty-filter-state" class="empty-filter" hidden>
+      <h3>Nenhum artigo encontrado para essa busca.</h3>
+      <p>Tente outro termo ou limpe o filtro para ver todos os {posts.length} artigos publicados.</p>
+      <button type="button" class="button" id="reset-filters-btn">Mostrar todos os artigos</button>
+    </div>
+
     <ServiceCTA />
-    {archive.length > 0 && <details class="blog-archive"><summary>Arquivo de sites e desenvolvimento web</summary><div class="post-index">{archive.map((post) => <PostCard post={post} />)}</div></details>}
+
+    <section class="topic-directory" aria-label="Páginas por tema">
+      <div class="topic-directory-head">
+        <span class="eyebrow">Navegue por tema</span>
+        <h3>Explore os guias por área</h3>
+      </div>
+      <div class="topic-directory-links">
+        {categories.map((cat) => (
+          <a class="topic-directory-link" href={categoryPath(cat.name)}>
+            <strong>{cat.name}</strong>
+            <span class="mono">{cat.count} {cat.count === 1 ? 'artigo' : 'artigos'} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
   </section>
+
+  <script is:inline>
+    (() => {
+      const searchInput = document.getElementById('blog-search');
+      const pills = Array.from(document.querySelectorAll('[data-filter]'));
+      const cards = Array.from(document.querySelectorAll('[data-post-card]'));
+      const emptyState = document.getElementById('empty-filter-state');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      let activeCategory = 'all';
+
+      function applyFilters() {
+        const query = (searchInput instanceof HTMLInputElement ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const haystack = [
+            card.getAttribute('data-title') || '',
+            card.getAttribute('data-description') || '',
+            card.getAttribute('data-tags') || '',
+            cat,
+          ].join(' ');
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !query || haystack.includes(query);
+          const show = matchesCat && matchesQuery;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-filter') || 'all';
+          pills.forEach((btn) => btn.setAttribute('aria-pressed', String(btn === pill)));
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+
+      resetBtn?.addEventListener('click', () => {
+        activeCategory = 'all';
+        if (searchInput instanceof HTMLInputElement) searchInput.value = '';
+        pills.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === 'all')));
+        applyFilters();
+      });
+
+      window.addEventListener('keydown', (event) => {
+        if (
+          event.key === '/' &&
+          document.activeElement !== searchInput &&
+          !(document.activeElement instanceof HTMLInputElement) &&
+          !(document.activeElement instanceof HTMLTextAreaElement)
+        ) {
+          event.preventDefault();
+          searchInput?.focus();
+        }
+      });
+    })();
+  </script>
 </BaseLayout>
