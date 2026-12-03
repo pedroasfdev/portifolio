@@ -66,18 +66,20 @@ export default function Home() {
       </li>)}</ul>
     </section>
 
-    <section id="trabalhos" className="shell workshop-projects" aria-labelledby="workshop-projects-title">
+    <section id="trabalhos" className="shell section workshop-projects" aria-labelledby="workshop-projects-title">
       <div><p className="eyebrow">Portfólio</p><h2 id="workshop-projects-title">Trabalhos realizados</h2><a className="text-link" href="/projetos/">Ver todos os projetos</a></div>
       <ul>{featuredProjects.map(({ id, title, kind }) => <li key={id}><a href={`/projetos/#${id}`}>{title}</a><span className="mono">{kind}</span></li>)}</ul>
     </section>
 
-    <section className="shell data-demo" aria-labelledby="data-demo-title">
-      <div className="data-demo-copy"><p className="eyebrow">Dados públicos · ANP</p><h2 id="data-demo-title">Quanto custa abastecer?</h2><p>Compare preços de gasolina, etanol e diesel por estado e período no painel interativo.</p><a className="button" href="/dashboard/">Explorar o dashboard</a></div>
-      <figure className="data-demo-chart">
-        <figcaption className="mono">Gasolina comum · Minas Gerais</figcaption>
-        <p className="data-demo-value"><strong>{price(current.average)}</strong><span>por litro em {fullMonthLabel(current.month)}</span></p>
-        <PriceChart points={preview} compact />
-      </figure>
+    <section className="section" aria-labelledby="data-demo-title">
+      <div className="shell data-demo">
+        <div className="data-demo-copy"><p className="eyebrow">Dados públicos · ANP</p><h2 id="data-demo-title">Quanto custa abastecer?</h2><p>Compare preços de gasolina, etanol e diesel por estado e período no painel interativo.</p><a className="button" href="/dashboard/">Explorar o dashboard</a></div>
+        <figure className="data-demo-chart">
+          <figcaption className="mono">Gasolina comum · Minas Gerais</figcaption>
+          <p className="data-demo-value"><strong>{price(current.average)}</strong><span>por litro em {fullMonthLabel(current.month)}</span></p>
+          <PriceChart points={preview} compact />
+        </figure>
+      </div>
     </section>
 
     <section id="sobre" className="shell section about-layout">
@@ -85,10 +87,12 @@ export default function Home() {
       <div><p>Sou o consultor por trás do Ofício de Dados. Desenvolvo painéis, automações e sistemas internos para organizar informações e simplificar o trabalho da equipe.</p><p className="mono">SQL · Power BI · Python · TypeScript</p></div>
     </section>
 
-    <section className="shell resource-grid" aria-label="Formação, artigos e ofertas">
-      <article><p className="eyebrow">Formação</p><h3><a href="/curso/">Curso de Analista de Dados</a></h3><p>SQL, visualização e um projeto para o portfólio.</p></article>
-      <article><p className="eyebrow">Blog</p><h3><a href="/blog/">Dados no trabalho</a></h3><p>Indicadores, automação e análise aplicada.</p></article>
-      <article><p className="eyebrow">Ofertas</p><h3><a href="/promocoes/">Ferramentas e recursos</a></h3><p>Produtos e materiais para estudar e trabalhar com dados.</p></article>
+    <section className="section" aria-label="Formação, artigos e ofertas">
+      <div className="shell resource-grid">
+        <article><p className="eyebrow">Formação</p><h3><a href="/curso/">Curso de Analista de Dados</a></h3><p>SQL, visualização e um projeto para o portfólio.</p></article>
+        <article><p className="eyebrow">Blog</p><h3><a href="/blog/">Dados no trabalho</a></h3><p>Indicadores, automação e análise aplicada.</p></article>
+        <article><p className="eyebrow">Ofertas</p><h3><a href="/promocoes/">Ferramentas e recursos</a></h3><p>Produtos e materiais para estudar e trabalhar com dados.</p></article>
+      </div>
     </section>
 
     <section id="contato" className="section contact-section"><div className="shell contact-layout">
