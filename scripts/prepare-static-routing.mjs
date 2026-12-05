@@ -39,7 +39,16 @@ async function writePage(pathname, filename) {
       url: `${siteUrl}/`,
       description,
       image: `${siteUrl}/preview.png`,
-      founder: { '@type': 'Person', name: 'Pedro Figueiredo', sameAs: ['https://github.com/pedroasfdev'] },
+      founder: {
+        '@type': 'Person',
+        name: 'Pedro Figueiredo',
+        jobTitle: 'Analista de Dados e Desenvolvedor Full Stack',
+        url: `${siteUrl}/#sobre`,
+        sameAs: [
+          'https://github.com/pedroasfdev',
+          'https://www.linkedin.com/in/pedro-augusto-sf/',
+        ],
+      },
       areaServed: 'BR',
     },
   ]) : null;

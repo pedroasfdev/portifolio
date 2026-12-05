@@ -7,6 +7,10 @@ tags: ["SQL", "Python", "análise de dados", "vendas"]
 cover: "/blog/capa-analise.png"
 coverAlt: "Ilustração de uma tabela de dados estruturada com destaque nos principais indicadores"
 featured: true
+courseLesson:
+  slug: "ler-query-sql-com-ia"
+  moduleLabel: "Módulo 2 · SQL com IA"
+  title: "Como passar o schema para a IA e ler uma query SQL sem decorar comandos"
 ---
 
 Quando uma equipe pede uma "análise de vendas", o pedido raramente significa apenas somar o faturamento do mês. Na prática, o que ajuda a gestão a agir é entender **de onde veio a variação**: caiu o volume de pedidos, mudou o mix de produtos ou o ticket médio encolheu em alguma filial?

@@ -9,13 +9,114 @@ export const siteUrl = 'https://gpysolucoes.com.br';
 export const siteName = 'Ofício de Dados';
 export const siteEmail = 'gpysolucoes@gmail.com';
 export const githubUrl = 'https://github.com/pedroasfdev';
+export const linkedinUrl = 'https://www.linkedin.com/in/pedro-augusto-sf/';
 export const whatsapp = (message: string) => `https://wa.me/5531992218398?text=${encodeURIComponent(message)}`;
 
 export const services = [
-  { title: 'Dashboards e análise', description: 'Acompanhe vendas, custos e operação em painéis com indicadores definidos para as suas decisões.', examples: 'Power BI · SQL · painéis web' },
-  { title: 'Automações', description: 'Integre fontes, atualize relatórios e automatize tarefas que tomam tempo toda semana.', examples: 'Planilhas · APIs · rotinas de dados' },
-  { title: 'Sistemas internos', description: 'Organize a entrada de dados e o trabalho da equipe em ferramentas feitas para o seu processo.', examples: 'Estoque · frotas · fluxos operacionais' },
-  { title: 'Machine learning', description: 'Investigue se seus dados permitem prever demanda ou priorizar decisões com um modelo que possa ser avaliado.', examples: 'Previsão · classificação · validação' },
+  {
+    number: '01',
+    title: 'Dashboards e análise',
+    problem: 'Números espalhados em planilhas que demoram dias para virar decisão.',
+    description: 'Acompanhe vendas, custos e operação em painéis claros com KPIs definidos para a sua rotina.',
+    deliverables: [
+      'Modelagem e limpeza dos dados de origem',
+      'Painéis interativos por período, setor ou unidade',
+      'Indicadores alinhados com o que a gestão acompanha',
+    ],
+    examples: 'Power BI · DAX · SQL · painéis web',
+    prefill: 'Olá, Pedro! Tenho interesse em um dashboard / painel de indicadores para acompanhar os dados da minha operação.',
+  },
+  {
+    number: '02',
+    title: 'Automações',
+    problem: 'Horas perdidas toda semana copiando planilhas, conferindo registros ou migrando bases.',
+    description: 'Integre fontes, trate e valide dados entre sistemas ou ERPs e elimine rotinas manuais repetitivas.',
+    deliverables: [
+      'Rotinas em Python e SQL para consolidar planilhas e APIs',
+      'Extração, transformação, validação e migração de dados (ERP)',
+      'Relatórios atualizados automaticamente sem retrabalho',
+    ],
+    examples: 'Python · Pandas · SQL · APIs · ERP',
+    prefill: 'Olá, Pedro! Preciso automatizar planilhas, relatórios ou integração/migração de dados na minha empresa.',
+  },
+  {
+    number: '03',
+    title: 'Sistemas internos',
+    problem: 'Processos críticos controlados em abas improvisadas, sem histórico nem regra de negócio.',
+    description: 'Organize a entrada de dados e o trabalho da equipe em aplicações web feitas para o seu processo.',
+    deliverables: [
+      'Cadastros, filtros e fluxo sob medida para a equipe',
+      'Banco de dados relacional com histórico confiável',
+      'Exportação de relatórios e controle por setor',
+    ],
+    examples: 'React · TypeScript · Node.js · PostgreSQL',
+    prefill: 'Olá, Pedro! Gostaria de conversar sobre um sistema interno sob medida para organizar o processo da equipe.',
+  },
+  {
+    number: '04',
+    title: 'Machine learning',
+    problem: 'Dúvida se o histórico acumulado permite antecipar demanda, gargalos ou prioridades.',
+    description: 'Explore padrões nos seus dados e avalie modelos preditivos ou de classificação com critério prático.',
+    deliverables: [
+      'Análise exploratória (EDA) e checagem da qualidade da base',
+      'Teste comparativo contra regras simples de negócio',
+      'Critério claro de erro e viabilidade antes de colocar em uso',
+    ],
+    examples: 'Python · EDA · previsão · classificação',
+    prefill: 'Olá, Pedro! Quero avaliar se faz sentido aplicar análise preditiva ou machine learning nos dados do meu negócio.',
+  },
+];
+
+export const processSteps = [
+  {
+    step: '01',
+    title: 'Diagnóstico remoto',
+    description: 'Conversamos sobre sua rotina, mapeamos as fontes de dados e definimos escopo e prazo claros.',
+  },
+  {
+    step: '02',
+    title: 'Construção iterativa',
+    description: 'Desenvolvo com validações frequentes em cima de dados reais para você acompanhar a evolução.',
+  },
+  {
+    step: '03',
+    title: 'Entrega e autonomia',
+    description: 'Solução no ar, documentada e pronta para a equipe usar sem depender de controles manuais.',
+  },
+];
+
+export const experienceHighlights = [
+  {
+    period: 'Mar 2026 – Atual',
+    role: 'Analista de Banco de Dados',
+    place: 'Avanço Informática',
+    summary: 'Migrações de dados entre diferentes sistemas ERP, tratamento e validação de bases legadas e desenvolvimento de aplicação Full Stack interna para automatizar etapas de migração.',
+  },
+  {
+    period: 'Jul 2023 – Dez 2025',
+    role: 'Analista de Dados & Dev Full Stack',
+    place: 'Hiper Comercial Monlevade',
+    summary: 'Dashboards comerciais e operacionais em Power BI e Excel, automações em Python e Pandas para consolidar fontes e ferramentas internas em Python, Node.js e React.',
+  },
+  {
+    period: 'Mai 2022 – Dez 2023',
+    role: 'Desenvolvedor Web & Assessor de Projetos',
+    place: 'Visão Júnior · UFOP',
+    summary: 'Aplicações web em TypeScript e React, levantamento de requisitos, análise de problemas e planejamento técnico com metodologias ágeis.',
+  },
+];
+
+export const profileStack = [
+  { group: 'Dados & BI', items: ['Power BI', 'DAX', 'SQL', 'Excel Avançado', 'KPIs e EDA'] },
+  { group: 'Bancos & Migração', items: ['PostgreSQL', 'MySQL', 'Oracle', 'SQL Server', 'Migração de ERP'] },
+  { group: 'Automação & Full Stack', items: ['Python', 'Pandas', 'React', 'TypeScript', 'Node.js', 'APIs REST', 'Docker'] },
+];
+
+export const quickInquiryTopics = [
+  { label: 'Dashboard / Power BI', text: 'Olá, Pedro! Quero montar um dashboard para acompanhar os indicadores da operação.' },
+  { label: 'Automação de planilhas', text: 'Olá, Pedro! Preciso automatizar relatórios e consolidação de planilhas que hoje fazemos no manual.' },
+  { label: 'Sistema interno', text: 'Olá, Pedro! Precisamos de um sistema interno para organizar os registros e o fluxo da equipe.' },
+  { label: 'Migração / Banco de dados', text: 'Olá, Pedro! Preciso de apoio com tratamento, validação ou migração de banco de dados / ERP.' },
 ];
 
 export const projects = [

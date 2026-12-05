@@ -1,4 +1,15 @@
-<aside class="service-cta">
-  <div><h2>Quer aplicar isso à sua operação?</h2><p>Conte o que hoje depende de planilhas, relatórios manuais ou dados espalhados.</p></div>
-  <div class="cta-actions"><a class="button" href="/#contato">Conversar sobre meu projeto</a><a class="text-link" href="/dashboard/">Explorar o dashboard</a></div>
+---
+const message = encodeURIComponent('Olá, Pedro! Li um artigo no blog Ofício de Dados e quero conversar sobre um projeto para a minha empresa.');
+---
+<aside class="service-cta" aria-label="Consultoria em dados e sistemas">
+  <div>
+    <span class="eyebrow">Consultoria remota · Ofício de Dados</span>
+    <h2>Quer aplicar isso à sua operação?</h2>
+    <p>Se sua equipe ainda depende de planilhas manuais, dados espalhados ou relatórios lentos, podemos estruturar dashboards, automações ou sistemas internos sob medida.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="button" href={`https://wa.me/5531992218398?text=${message}`} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+    <a class="button button-secondary" href="/#contato">Enviar mensagem no site</a>
+    <a class="text-link" href="/dashboard/">Explorar painel ao vivo (ANP) →</a>
+  </div>
 </aside>

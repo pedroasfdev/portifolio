@@ -6,6 +6,10 @@ category: "Análise de dados"
 tags: ["dashboards", "modelagem", "indicadores"]
 cover: "/blog/capa-analise.png"
 coverAlt: "Ilustração de uma tabela com uma linha em destaque"
+courseLesson:
+  slug: "tabela-fato-vs-dimensao"
+  moduleLabel: "Módulo 3 · Modelagem"
+  title: "Por que um tabelão único destrói seus números: Tabela Fato vs. Dimensão"
 ---
 
 Antes de escolher os gráficos, defina as perguntas que o painel precisa responder. Se a gestão quer acompanhar atrasos, por exemplo, vale acertar o que conta como entrega atrasada, qual data serve de referência e como tratar pedidos cancelados.

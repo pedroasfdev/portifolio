@@ -16,6 +16,11 @@ const blog = defineCollection({
     author: z.string().default('Pedro Figueiredo'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    courseLesson: z.object({
+      slug: z.string(),
+      moduleLabel: z.string(),
+      title: z.string(),
+    }).optional(),
   }),
 });
 

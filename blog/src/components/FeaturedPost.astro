@@ -1,17 +1,50 @@
 ---
 import CategoryBadge from './CategoryBadge.astro';
 import ReadingTime from './ReadingTime.astro';
-import { formatDate, readingTime } from '../lib/posts';
+import AuthorBadge from './AuthorBadge.astro';
+import { categoryPath, formatDate, readingTime, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
 const { post } = Astro.props;
 const href = `/blog/${post.id}/`;
+const minutes = readingTime(post.body);
 ---
 <article class="featured-post">
+  <a class="featured-media" href={href} aria-label={`Ler artigo em destaque: ${post.data.title}`}>
+    <img
+      class="featured-image"
+      src={post.data.cover}
+      alt={post.data.coverAlt}
+      width="1200"
+      height="630"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <span class="featured-pill mono">Destaque editorial</span>
+  </a>
   <div class="featured-content">
-    <CategoryBadge category={post.data.category} />
+    <div class="featured-top">
+      <CategoryBadge category={post.data.category} href={categoryPath(post.data.category)} />
+      <span class="mono reading-pill"><ReadingTime minutes={minutes} /></span>
+    </div>
     <h2><a href={href}>{post.data.title}</a></h2>
     <p>{post.data.description}</p>
-    <div class="featured-meta"><span>{post.data.author}</span><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time><ReadingTime minutes={readingTime(post.body)} /></div>
-    <a class="text-link" href={href}>Ler artigo</a>
+    {post.data.tags.length > 0 && (
+      <div class="tag-row" aria-label="Temas do artigo">
+        {post.data.tags.slice(0, 4).map((tag) => <span class="tag-chip mono">#{tag}</span>)}
+      </div>
+    )}
+    <div class="featured-foot">
+      <div class="featured-author-row">
+        <AuthorBadge author={post.data.author} compact />
+        <time class="mono" datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+      </div>
+      <a class="read-more-link" href={href}>
+        <span>Ler artigo completo</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
-  <img class="featured-image" src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630" />
 </article>

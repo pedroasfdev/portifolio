@@ -7,6 +7,10 @@ tags: ["frotas", "indicadores", "logística"]
 cover: "/blog/capa-frotas.png"
 coverAlt: "Ilustração de uma série de preços e barras de comparação"
 featured: true
+courseLesson:
+  slug: "pergunta-vaga-em-kpis"
+  moduleLabel: "Módulo 1 · Negócio e Planilhas"
+  title: "Transformando perguntas vagas em indicadores objetivos com IA"
 ---
 
 Uma frota pode consumir mais combustível porque rodou mais, passou por rotas mais pesadas ou ficou menos eficiente. Se o painel mostra apenas o gasto do mês, essas situações aparecem misturadas. O primeiro passo é definir a decisão que os números precisam sustentar.
