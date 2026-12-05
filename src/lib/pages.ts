@@ -9,7 +9,7 @@ const pages = {
   '/': { view: Home, title: `${siteName} | Consultoria de dados e automação`, description: 'Dashboards, automações e sistemas para equipes de gestão e operações. Consultoria de dados com Pedro Figueiredo.' },
   '/projetos/': { view: Portfolio, title: `Projetos e demonstrações | ${siteName}`, description: 'Conheça projetos de BI, automação e sistemas internos e explore cenários demonstrativos.' },
   '/dashboard/': { view: Dashboard, title: `Dashboard de preços de combustíveis | ${siteName}`, description: 'Explore preços de gasolina, etanol e diesel por estado e período com dados públicos da ANP.' },
-  '/curso/': { view: Course, title: `Formação Analista de Dados | ${siteName}`, description: 'Conheça o programa previsto de análise de dados com SQL, Python e Power BI e entre na lista de interesse.' },
+  '/curso/': { view: Course, title: `Curso Gratuito: Análise de Dados com IA | ${siteName}`, description: 'Trilha gratuita conectada ao blog com videoaulas práticas, checklists de auditoria e prompts seguros para trabalhar com SQL, Python, planilhas e Power BI usando IA.' },
   '/promocoes/': { view: Offers, title: `Ferramentas e ofertas | ${siteName}`, description: 'Produtos, livros e recursos selecionados para estudar e trabalhar com dados.' },
 };
 

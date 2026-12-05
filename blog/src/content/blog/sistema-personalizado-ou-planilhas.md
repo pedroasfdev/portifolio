@@ -11,6 +11,10 @@ coverAlt: "Composição abstrata sobre integração entre sistemas e dados"
 author: "Pedro Figueiredo"
 featured: false
 draft: false
+courseLesson:
+  slug: "planilha-relatorio-vs-tabular"
+  moduleLabel: "Módulo 1 · Negócio e Planilhas"
+  title: "Planilha formato relatório vs. formato tabular (e fórmulas com IA)"
 ---
 
 Quando falamos em evolução tecnológica dentro das empresas, o **sistema integrado em React e Node** surge como uma das soluções mais modernas, estáveis e seguras do mercado. Enquanto muitos negócios ainda dependem de planilhas para controlar processos, dados e rotinas internas, organizações que buscam eficiência já perceberam que planilhas têm limites — e que esses limites custam caro.

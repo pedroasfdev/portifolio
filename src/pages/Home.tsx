@@ -60,12 +60,12 @@ const serviceIcons = [ChartNoAxesCombined, Workflow, PanelsTopLeft, Cpu];
 
 const resourceItems = [
   {
-    eyebrow: 'Formação',
-    title: 'Curso de Analista de Dados',
+    eyebrow: 'Curso gratuito',
+    title: 'Análise de Dados com IA',
     href: '/curso/',
     icon: GraduationCap,
-    description: 'Trilha prática do zero ao portfólio com SQL, Python, tratamento de bases e Power BI.',
-    cta: 'Conhecer a formação',
+    description: 'Trilha gratuita com videoaulas práticas conectadas a artigos de problemas reais do blog.',
+    cta: 'Acessar trilha gratuita',
   },
   {
     eyebrow: 'Blog',

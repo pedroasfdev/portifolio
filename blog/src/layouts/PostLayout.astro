@@ -143,6 +143,20 @@ const breadcrumbLd = {
     <div class="article-cover shell">
       <img src={d.cover} alt={d.coverAlt} width="1200" height="630" fetchpriority="high" decoding="async" />
     </div>
+    {d.courseLesson && (
+      <div class="shell">
+        <aside class="course-link-banner" aria-label="Videoaula correspondente na trilha gratuita">
+          <div>
+            <span class="eyebrow">Trilha gratuita · {d.courseLesson.moduleLabel}</span>
+            <h2>Este artigo acompanha a aula: {d.courseLesson.title}</h2>
+            <p>Assista à videoaula gratuita, copie o prompt técnico seguro e faça o checklist de auditoria na plataforma do curso.</p>
+          </div>
+          <div class="course-link-actions">
+            <a class="button" href={`/curso/?aula=${d.courseLesson.slug}`}>Assistir à videoaula gratuita →</a>
+          </div>
+        </aside>
+      </div>
+    )}
     <div class="article-layout shell">
       <TableOfContents headings={headings} />
       <div class="prose" id="article-prose"><slot /></div>

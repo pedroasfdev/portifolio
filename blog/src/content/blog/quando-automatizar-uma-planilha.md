@@ -6,6 +6,10 @@ category: "Automação"
 tags: ["planilhas", "processos", "qualidade de dados"]
 cover: "/blog/capa-automacao.png"
 coverAlt: "Ilustração de fontes conectadas a uma rotina de processamento"
+courseLesson:
+  slug: "juntar-planilhas-python-ia"
+  moduleLabel: "Módulo 4 · Python com IA"
+  title: "Juntando 10 planilhas em 30 segundos com Python gerado por IA"
 ---
 
 O sinal mais claro é uma rotina que se repete com regras reconhecíveis. Pense em alguém que baixa a mesma exportação todo dia, corrige as datas, junta os arquivos das filiais e manda um resumo. Cada etapa pode ser descrita e revisada antes de virar código.

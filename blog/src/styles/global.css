@@ -473,6 +473,29 @@
 
 .article-cover { padding-block: .9rem; border-block: 4px double var(--ink); }
 .article-cover img { width: 100%; max-width: 920px; height: auto; margin-inline: auto; border: 1px solid var(--line); }
+.course-link-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.5vw, 1.45rem);
+  border: 2px solid var(--ink);
+  background: var(--wash);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.course-link-banner h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  margin-top: .25rem;
+  line-height: 1.08;
+}
+.course-link-banner p {
+  margin-top: .4rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.course-link-actions { display: flex; flex-direction: column; }
+.course-link-actions .button { white-space: nowrap; }
 .article-layout { display: grid; grid-template-columns: minmax(150px, .68fr) minmax(0, min(72ch, 100%)) minmax(0, .18fr); justify-content: space-between; gap: clamp(1rem, 4vw, 3.6rem); padding-block: clamp(1.5rem, 5vw, 3.8rem); }
 .prose { grid-column: 2; min-width: 0; font-size: 1.07rem; line-height: 1.78; }
 .prose > :first-child { margin-top: 0; }
@@ -521,6 +544,7 @@
   .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
+  .course-link-banner { grid-template-columns: 1fr; }
   .article-layout { grid-template-columns: minmax(0, 72ch); justify-content: start; }
   .prose { grid-column: 1; }
   .toc { position: static; margin-bottom: .5rem; }
